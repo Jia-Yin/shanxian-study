@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>《入中論善顯密意疏》第 41A／41B 講 · 互動研討 App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --bg-deep: #ede4d4;
+      --surface: #fffdf9;
+      --surface-soft: #f4ede0;
+      --ink: #241e19;
+      --ink-muted: #665b50;
+      --border: #dfd3c0;
+      --accent: #8f3a2b;       /* 硃砂紅 */
+      --accent-soft: #faece8;
+      --jade: #245749;         /* 青瓷綠 */
+      --jade-soft: #e7f3ee;
+      --amber: #966016;        /* 琥珀褐 */
+      --amber-soft: #fbf1de;
+      --slate: #475569;
+      --slate-soft: #edf1f5;
+      --shadow: 0 8px 28px rgba(36, 30, 25, 0.07);
+      --shadow-lg: 0 18px 48px rgba(36, 30, 25, 0.14);
+      --radius: 14px;
+      --font-base: 17px;
+      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", "DFKai-SB", serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: var(--font-base);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.78;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(143, 58, 43, 0.055), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(36, 87, 73, 0.06), transparent 38%),
+        radial-gradient(rgba(102, 91, 80, 0.05) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--amber), var(--jade));
+      z-index: 300;
+      transition: width 0.15s ease;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(246, 241, 231, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 1.12rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.34rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(143, 58, 43, 0.25);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.68rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: var(--jade); border-color: var(--jade); color: #fff; }
+    .btn-jade { background: var(--jade-soft); border-color: #b4d5c9; color: var(--jade); }
+    .btn-jade:hover { background: var(--jade); border-color: var(--jade); color: #fff; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #752e21; color: #fff; }
+
+    /* ================= READING MODE LAYOUT ================= */
+    .reading-layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 1.5rem;
+      padding: 1.5rem 1.25rem 4.5rem;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 4.4rem;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+    }
+
+    .sidebar-heading {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin: 0 0 0.6rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .nav-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.87rem;
+      padding: 0.42rem 0.62rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-list a:hover { background: var(--surface-soft); color: var(--accent); }
+
+    .sidebar-tip {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #fffdf9 0%, #f5ead9 100%);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.65rem 1.85rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      margin: 0 0 0.65rem;
+      line-height: 1.35;
+    }
+
+    .hero p { margin: 0 0 0.9rem; color: var(--ink-muted); font-size: 0.95rem; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .pill-accent { background: var(--accent-soft); color: var(--accent); border-color: #ebc9c0; }
+    .pill-amber  { background: var(--amber-soft);  color: var(--amber);  border-color: #ead3a6; }
+    .pill-jade   { background: var(--jade-soft);   color: var(--jade);   border-color: #b7d7cd; }
+    .pill-slate  { background: var(--slate-soft);  color: var(--slate);  border-color: #cfd8e3; }
+
+    /* Cards */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem 1.65rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 4.6rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-family: var(--serif);
+      font-size: 1.34rem;
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      color: var(--accent);
+      margin: 1.35rem 0 0.6rem;
+    }
+
+    h3:first-of-type { margin-top: 0.35rem; }
+
+    /* Inline Glossary Term */
+    .term {
+      border-bottom: 2px dotted var(--jade);
+      color: var(--jade);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background 0.15s ease;
+    }
+    .term:hover, .term:focus {
+      background: var(--jade-soft);
+      outline: none;
+    }
+
+    /* Term Popover */
+    .term-popover {
+      position: fixed;
+      z-index: 500;
+      width: min(340px, calc(100vw - 24px));
+      background: var(--surface);
+      border: 1.5px solid var(--jade);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      animation: popIn 0.16s ease;
+    }
+    .term-popover.open { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .term-popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+    .term-popover-title {
+      font-family: var(--serif);
+      font-weight: 700;
+      color: var(--jade);
+      font-size: 1rem;
+    }
+    .term-popover-close {
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .term-popover-body { font-size: 0.88rem; margin: 0 0 0.4rem; line-height: 1.6; }
+    .term-popover-ex {
+      font-size: 0.82rem;
+      background: var(--jade-soft);
+      color: var(--jade);
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      margin: 0;
+    }
+
+    /* Quotes & Plain boxes */
+    .quote-card {
+      background: #fffcf6;
+      border: 1px solid #e4d5be;
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      margin: 0.85rem 0;
+    }
+
+    .quote-source {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 0.35rem;
+    }
+
+    .quote-original {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      margin: 0 0 0.45rem;
+      line-height: 1.78;
+    }
+
+    .quote-note {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0;
+      padding-top: 0.45rem;
+      border-top: 1px dashed #e5dac7;
+    }
+
+    .plain {
+      background: var(--jade-soft);
+      border-radius: 10px;
+      padding: 0.9rem 1.15rem;
+      margin: 0.85rem 0;
+      font-size: 0.94rem;
+    }
+    .plain > strong:first-child { color: var(--jade); }
+    .plain p { margin: 0.35rem 0; }
+    .plain ul, .plain ol { margin: 0.35rem 0; padding-left: 1.3rem; }
+    .plain li { margin-bottom: 0.28rem; }
+
+    .sup {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--slate);
+      background: var(--slate-soft);
+      border: 1px solid #cfd8e3;
+      border-radius: 4px;
+      padding: 0 0.34rem;
+      margin-right: 0.2rem;
+      line-height: 1.45;
+    }
+
+    /* Interactive Widget 1: Cup Experiment */
+    .widget-box {
+      border: 1.5px solid var(--border);
+      background: linear-gradient(180deg, #fffdf9 0%, #f8f2e7 100%);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .widget-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .widget-title h4 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+
+    .cup-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .cup-tab {
+      flex: 1;
+      min-width: 210px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .cup-tab strong { display: block; font-size: 0.94rem; margin-bottom: 0.15rem; }
+    .cup-tab span { font-size: 0.8rem; color: var(--ink-muted); }
+    .cup-tab.active-lower { border-color: var(--slate); background: var(--slate-soft); }
+    .cup-tab.active-pras { border-color: var(--jade); background: var(--jade-soft); }
+
+    .cup-stage {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 1rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+
+    .cup-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 98px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      font-size: 2.3rem;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    .cup-visual small { font-size: 0.72rem; color: var(--ink-muted); margin-top: 0.25rem; font-weight: 700; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+      margin-top: 0.5rem;
+    }
+    .flow span { border: 1px solid var(--border); background: #fff; border-radius: 7px; padding: 0.26rem 0.58rem; }
+    .flow i { font-style: normal; color: var(--ink-muted); }
+    .flow .gap { border: 2px dashed var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .flow .on { background: var(--jade-soft); border-color: #b4d5c9; color: var(--jade); font-weight: 700; }
+
+    /* Interactive Widget 2: Onion Peeler */
+    .onion-wrap {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .onion-svg-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .onion-ring {
+      cursor: pointer;
+      transition: opacity 0.35s ease, transform 0.35s ease, filter 0.2s ease;
+      transform-origin: center;
+    }
+    .onion-ring:hover { filter: brightness(0.96); }
+    .onion-ring.peeled { opacity: 0.14; pointer-events: none; }
+    .onion-ring.current { stroke-width: 3.5; filter: drop-shadow(0 0 8px rgba(143, 58, 43, 0.25)); }
+
+    .onion-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      min-height: 225px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .onion-detail.core-mode { border-top-color: var(--jade); background: #f4fbf8; }
+    .onion-badge { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+    .onion-detail.core-mode .onion-badge { color: var(--jade); }
+    .onion-detail h5 { font-family: var(--serif); font-size: 1.12rem; margin: 0 0 0.45rem; }
+    .onion-detail p { margin: 0 0 0.45rem; font-size: 0.9rem; }
+
+    /* Tables & Grids */
+    .table-wrap { overflow-x: auto; margin: 0.8rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 0.6rem 0.78rem; text-align: left; vertical-align: top; }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 0.9rem;
+      margin: 0.8rem 0;
+    }
+
+    .concept-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      background: #fdfbf7;
+    }
+    .concept-box h4 { margin: 0 0 0.45rem; font-size: 0.96rem; color: var(--jade); }
+    .concept-box ul { margin: 0; padding-left: 1.15rem; font-size: 0.9rem; }
+    .concept-box li { margin-bottom: 0.28rem; }
+
+    /* Discussion Box with Timer */
+    .discuss-box {
+      border: 1px solid #c3dcd3;
+      background: #f5fbf8;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin: 0.95rem 0;
+    }
+
+    .discuss-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .discuss-tag { font-size: 0.78rem; font-weight: 700; color: var(--jade); }
+    .discuss-tools { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid #b4d5c9;
+      color: var(--jade);
+      min-width: 58px;
+      text-align: center;
+    }
+    .timer-display.done { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .discuss-q { font-weight: 700; font-size: 0.98rem; margin: 0 0 0.55rem; }
+    .discuss-answer {
+      display: none;
+      margin-top: 0.7rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed #b4d5c9;
+      font-size: 0.9rem;
+    }
+    .discuss-answer.open { display: block; }
+
+    /* ================= SLIDE / PRESENTATION MODE ================= */
+    body.slide-mode {
+      overflow: hidden;
+    }
+
+    body.slide-mode .reading-layout {
+      display: none;
+    }
+
+    .slide-deck {
+      display: none;
+      height: calc(100vh - 58px);
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.1rem 1.5rem 0.9rem;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    body.slide-mode .slide-deck {
+      display: flex;
+    }
+
+    .slide-stage {
+      flex: 1;
+      min-height: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 1.65rem 2.1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+    }
+
+    .slide-title {
+      font-family: var(--serif);
+      font-size: 1.68rem;
+      margin: 0 0 0.95rem;
+      line-height: 1.3;
+    }
+
+    .slide-body { font-size: 1.02rem; }
+    .slide-body ul, .slide-body ol { padding-left: 1.35rem; margin: 0.4rem 0; }
+    .slide-body li { margin-bottom: 0.45rem; }
+
+    /* Host Cue Bar (only visible when toggled) */
+    .host-cue {
+      display: none;
+      margin-top: 0.75rem;
+      background: #2b241f;
+      color: #f6efe4;
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .host-cue.visible { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; }
+    .host-cue-badge {
+      background: #c8644e;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Slide Controls Footer */
+    .slide-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.75rem;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 0.32rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: #d6cab8;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.18s ease;
+    }
+    .slide-dot.active { width: 26px; background: var(--accent); }
+
+    .slide-nav-btns { display: flex; align-items: center; gap: 0.45rem; }
+    .slide-counter { font-size: 0.84rem; font-weight: 700; color: var(--ink-muted); min-width: 64px; text-align: center; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .reading-layout { grid-template-columns: 1fr; padding: 1rem 0.85rem 3.5rem; }
+      .sidebar { position: static; max-height: none; }
+      .onion-wrap { grid-template-columns: 1fr; }
+      .cup-stage { grid-template-columns: 1fr; }
+      .slide-stage { padding: 1.2rem 1.15rem; justify-content: flex-start; }
+      .slide-title { font-size: 1.35rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .btn, .progress-bar, .slide-deck, .term-popover { display: none !important; }
+      body.slide-mode .reading-layout { display: block !important; }
+      .reading-layout { display: block; padding: 0; }
+      section.card { box-shadow: none; break-inside: avoid; margin-bottom: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">《入中論善顯密意疏》互動研討 App</span>
+      <span class="brand-sub">第 41A／41B 講 · 課本 p.122–128</span>
+    </div>
+    <div class="controls">
+      <div class="mode-switch" role="tablist" aria-label="檢視模式">
+        <button class="mode-btn active" id="btnReading" onclick="setMode('reading')">📖 講義模式</button>
+        <button class="mode-btn" id="btnSlide" onclick="setMode('slide')">📽️ 簡報帶班 (P)</button>
+      </div>
+      <button class="btn" id="btnHostCue" onclick="toggleHostCue()" style="display:none;" title="快捷鍵 N">🎙️ 主持人小抄</button>
+      <button class="btn" onclick="changeFont(-1)" title="縮小字體">A-</button>
+      <button class="btn" onclick="changeFont(1)" title="放大字體">A+</button>
+    </div>
+  </header>
+
+  <!-- Inline Term Popover -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-live="polite">
+    <div class="term-popover-head">
+      <span class="term-popover-title" id="tpTitle"></span>
+      <button class="term-popover-close" onclick="closePopover()" aria-label="關閉">×</button>
+    </div>
+    <p class="term-popover-body" id="tpBody"></p>
+    <p class="term-popover-ex" id="tpEx"></p>
+  </div>
+
+  <!-- ==================== READING MODE ==================== -->
+  <div class="reading-layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading">研討導覽</div>
+      <ul class="nav-list">
+        <li><a href="#sec-overview">0. 總覽與一句話主線</a></li>
+        <li><a href="#sec-41a">1. 41A 業滅感果模型</a></li>
+        <li><a href="#sec-cup">　↳ 互動：杯子實驗</a></li>
+        <li><a href="#sec-p124">　↳ 習氣與夢喻</a></li>
+        <li><a href="#sec-41b">2. 41B 密意教化</a></li>
+        <li><a href="#sec-onion">　↳ 互動：剝洋蔥圖解</a></li>
+        <li><a href="#sec-discuss">3. 課堂互動討論題</a></li>
+        <li><a href="#sec-next">4. 譯文對照與下週預告</a></li>
+      </ul>
+      <div class="sidebar-tip">
+        💡 <strong>互動小提示</strong><br />
+        • 點擊綠色虛線詞彙（如 <span class="term" data-term="非遮">非遮</span>）會就地彈出白話小卡。<br />
+        • 點右上角「📽️ 簡報帶班」或按鍵盤 <strong>P</strong>，一鍵切換週一投影簡報模式！
+      </div>
+    </aside>
+
+    <main>
+      <!-- Hero -->
+      <div class="hero" id="sec-overview">
+        <div class="hero-eyebrow">2026-12-28 週一讀書會 · 業滅感果與密意教化</div>
+        <h1>從「業滅如何感果」到「為何佛經說阿賴耶識與實我」</h1>
+        <p>
+          <strong>一句話串起兩講：</strong>
+          41A（p.122–126）說明「<strong>不需要倉庫（阿賴耶識），因果也接得起來</strong>」；
+          41B（p.127–128）說明「<strong>既然不需要，那佛陀為什麼還說有倉庫、有實我</strong>」。
+        </p>
+        <div class="pill-row">
+          <span class="pill pill-amber">41A 深挖：p.122–123 業滅非遮 · p.124 習氣 · p.125 夢喻</span>
+          <span class="pill pill-accent">41B 主線：p.127 教化增上力 · 三種密意施設 · p.128 頌 43</span>
+          <span class="pill pill-jade">底本：《影印用上課版-2016》p.122–128</span>
+        </div>
+      </div>
+
+      <!-- 主線 -->
+      <section class="card">
+        <div class="section-header"><h2>先抓主線：這兩講在解什麼問題？</h2></div>
+        <p style="margin-top:0;">一切從一個難題開始：<strong>善事壞事做完當下就滅了，果報卻可能隔很久、甚至隔世才來。中間靠什麼接上？</strong></p>
+        <ol style="padding-left:1.35rem; margin:0.4rem 0;">
+          <li><strong>其他學派的答法</strong>：把「滅」當成一片空白（<span class="term" data-term="常法">常法</span>），空白生不出果，只好另找一個倉庫存業（如阿賴耶識、不失法）。</li>
+          <li><strong>應成自宗的答法（41A）</strong>：不必另找倉庫。「業滅」不是空白，而是因緣變化的一環（<span class="term" data-term="有為法">有為法</span>、<span class="term" data-term="非遮">非遮</span>），安立在<span class="term" data-term="假我">假我</span>上就能一路接到果。</li>
+          <li><strong>隨之而來的質疑（41B）</strong>：可是佛經明明說有阿賴耶識，還說有挑擔子的「我」，怎麼交代？</li>
+          <li><strong>佛陀的慈悲回答（41B）</strong>：那是<span class="term" data-term="密意教">密意教</span>——為了還無法接受空性、一聽無我就會害怕的人，先保住因果信心而說的階梯方便。</li>
+        </ol>
+      </section>
+
+      <!-- Section 1: 41A -->
+      <section class="card" id="sec-41a">
+        <div class="section-header">
+          <h2>一、第 41A 講：把「業滅感果」想通的完整脈絡（p.122–126）</h2>
+        </div>
+
+        <!-- Interactive Widget 1: Cup Experiment -->
+        <div class="widget-box" id="sec-cup">
+          <div class="widget-title">
+            <h4>🧪 互動實驗：兩種「沒有杯子」，差在哪裡？（無遮 vs 非遮）</h4>
+            <span class="pill pill-jade">點選情境即時比較</span>
+          </div>
+          <div class="cup-tabs">
+            <button class="cup-tab active-lower" id="cupBtnA" onclick="setCupMode('lower')">
+              <strong>情境 A：桌上本來就沒有杯子</strong>
+              <span>下部（自續以下）看待「滅」的方式 → 無遮／常法</span>
+            </button>
+            <button class="cup-tab" id="cupBtnB" onclick="setCupMode('pras')">
+              <strong>情境 B：桌上的杯子剛才摔破了</strong>
+              <span>應成自宗看待「滅」的方式 → 非遮／有為法</span>
+            </button>
+          </div>
+          <div class="cup-stage" id="cupStage"></div>
+        </div>
+
+        <h3>1. 課本 p.123 關鍵論證：應成派如何成立「滅是有為法」？</h3>
+        <div class="quote-card">
+          <div class="quote-source">課本 p.123 · 酉一、明滅無自性是不許阿賴耶識之因由</div>
+          <p class="quote-original">
+            「中觀宗則說：如近密之五蘊，若一若多，及離此二之異體法，皆不可立為近密之<span class="term" data-term="所相">所相</span>……然依自身諸蘊，假立近密為有事，全不相違。如是……滅是依所滅法生，故是有事。」<br />
+            《十地經》：「生緣老死……死亦有二所作，一能壞諸行，二作無知相續不絕之因。」<br />
+            《六十正理論》：「由因盡而滅，說彼名曰盡。」<br />
+            「第一剎那於第二剎那謝滅，要遮所破乃能通達，故是遮法。然非是<span class="term" data-term="無遮">無遮</span>，故是<span class="term" data-term="非遮">非遮</span>。以非唯遮所滅之法，要遮所滅引有事故。此是本宗中最要極細之正理也。」
+          </p>
+        </div>
+
+        <div class="plain"><strong>白話讀懂 p.123 這三步</strong>
+          <ul>
+            <li><strong>「近密與五蘊」＝「小明」比喻</strong>：<span class="sup">補充</span>你指著小明的頭說這是小明嗎？不是；指著全部五蘊湊在一起就叫小明嗎？也不是；離開身心另找一個靈魂是小明嗎？也不是。但我們依然依著這個身心，稱呼「小明」是能做事的人。同理，「滅」雖指不出單獨實體代表（所相），但依著所滅法而生，一樣是能起作用的有為法。</li>
+            <li><strong>《十地經》與「油盡燈滅」</strong>：人會「死（相續之滅）」是因為前面有「生」（有因）；「死」會破壞現世身心、引發後世無明（能生果）。油用完（因盡）導致燈熄（果盡）亦同。把一輩子生死（粗無常）縮小到每一剎那（細無常），前一剎那的滅正是引出後一剎那的關鍵。</li>
+          </ul>
+        </div>
+
+        <h3 id="sec-p124">2. 課本 p.124–126：不立阿賴耶識，習氣放哪裡？夢喻怎麼接？</h3>
+        <div class="two-col">
+          <div class="concept-box">
+            <h4>🏺 習氣與兩大考題（課本 p.124）</h4>
+            <ul>
+              <li><strong>定義與比喻</strong>：於心相續「染污、薰習、隨逐」即<span class="term" data-term="習氣">習氣</span>，如裝過油花的陶瓶，倒光洗淨仍有餘香（阿羅漢斷煩惱而不斷習氣）。</li>
+              <li><strong>放哪裡？</strong>主要安立在<span class="term" data-term="假我">假我</span>（俱生我執所緣），少分依於心識相續。</li>
+              <li><strong>化解兩大考題</strong>：聖人見道無間道意識全清淨時，剩餘的<span class="term" data-term="隨眠">隨眠</span>安立在假我；無色界／有頂聖人入無漏定時，其<span class="term" data-term="趣生體">趣生體</span>亦依假我相續安立而不會蒸發。</li>
+            </ul>
+          </div>
+          <div class="concept-box">
+            <h4>🌙 《轉有經》夢喻與生死（課本 p.125–126）</h4>
+            <ul>
+              <li><strong>本頌</strong>：「如見夢中所緣境，愚夫覺後猶生貪，如是業滅無自性，從彼亦能有果生。」</li>
+              <li><strong>夢境對照</strong>：夢裡美女本無自性且已滅，醒後仍起貪；業已滅且無自性，臨終仍能引生後世果報。</li>
+              <li><strong>兩邊都不偏</strong>：「最後識滅無有去處，最初識生無所從來」（沒有實體搬家，破實有執），但「<strong>而彼諸業不曾散失</strong>」（因果不滅，破斷滅執）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 41B -->
+      <section class="card" id="sec-41b">
+        <div class="section-header">
+          <h2>二、第 41B 講：教化增上力與三種密意施設（p.127–128）</h2>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-source">課本 p.128 · 《入中論》第 43 頌</div>
+          <p class="quote-original">
+            「說有賴耶數取趣，及說唯有此諸蘊，此是為彼不能了，如上甚深義者說。」
+          </p>
+          <p class="quote-note">
+            <strong>白話破題：</strong>對還沒學過負數的孩子先說「3 不夠減 5」，不是騙他，而是他現在無法想像負數。同樣地，佛說阿賴耶識、實我、實有五蘊，都是針對還不能接受自相空者所設的<span class="term" data-term="密意教">密意教</span>。
+          </p>
+        </div>
+
+        <!-- Interactive Widget 2: Onion Peeler -->
+        <div class="widget-box" id="sec-onion">
+          <div class="widget-title">
+            <h4>🧅 互動圖解：佛陀「剝洋蔥」式的三層教化次第（點圓環或按鈕一層層剝開）</h4>
+            <div style="display:flex; gap:0.4rem;">
+              <button class="btn btn-accent" onclick="peelNext()">剝開下一層 →</button>
+              <button class="btn" onclick="resetOnion()">↺ 復原</button>
+            </div>
+          </div>
+          <div class="onion-wrap">
+            <div class="onion-svg-box">
+              <svg viewBox="0 0 260 260" width="245" height="245" aria-label="三種密意施設與空性核心圖解">
+                <!-- Layer 0: 實我 -->
+                <circle id="ring-0" class="onion-ring current" cx="130" cy="130" r="118" fill="#faece8" stroke="#8f3a2b" stroke-width="2" onclick="selectOnion(0)" />
+                <text x="130" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f3a2b" style="pointer-events:none;">① 說有「實我」（挑擔人）</text>
+                <!-- Layer 1: 實蘊 -->
+                <circle id="ring-1" class="onion-ring" cx="130" cy="130" r="88" fill="#fbf1de" stroke="#966016" stroke-width="2" onclick="selectOnion(1)" />
+                <text x="130" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#966016" style="pointer-events:none;">② 唯有「實有諸蘊」</text>
+                <!-- Layer 2: 阿賴耶識 -->
+                <circle id="ring-2" class="onion-ring" cx="130" cy="130" r="59" fill="#edf1f5" stroke="#475569" stroke-width="2" onclick="selectOnion(2)" />
+                <text x="130" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" style="pointer-events:none;">③ 阿賴耶識</text>
+                <!-- Layer 3: Core 空性 -->
+                <circle id="ring-3" class="onion-ring" cx="130" cy="130" r="32" fill="#245749" stroke="#1b4338" stroke-width="2" onclick="selectOnion(3)" />
+                <text x="130" y="135" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff" style="pointer-events:none;">空性</text>
+              </svg>
+              <span style="font-size:0.78rem; color:var(--ink-muted);" id="onionHint">目前停在最外層（點「剝開下一層」逐步深入）</span>
+            </div>
+            <div class="onion-detail" id="onionDetail"></div>
+          </div>
+        </div>
+
+        <h3>教化次第的兩大論證：《寶鬘論》與《四百論》（課本 p.128）</h3>
+        <div class="quote-card">
+          <div class="quote-source">課本 p.128 · 為何不能一開始就講究竟空性？</div>
+          <p class="quote-original">
+            《寶鬘論》：「謂我無當無，我所無當無，凡愚如是怖。」<br />
+            《四百論》：「若樂何何事，先觀彼彼法，倘令已退失，便非正法器。」
+          </p>
+          <p class="quote-note">
+            <strong>白話合讀：</strong>還沒準備好的人一聽「我沒有、我的東西也沒有」，會以為學佛是要把自己變不見，嚇得轉身排斥佛法。所以先順著他能接受的地方引導，穩住信心與因果；等日後讀懂經典真義，自然會放下方便——<span class="sup">補充</span>就像過河的船，上了岸自然放下，故「唯生功德，都無過失」。
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: Discussion Questions -->
+      <section class="card" id="sec-discuss">
+        <div class="section-header">
+          <h2>三、週一讀書會互動討論題（內建 5 分鐘計時＋提示開關）</h2>
+        </div>
+
+        <div class="discuss-box">
+          <div class="discuss-header">
+            <span class="discuss-tag">💬 41A 討論題 1（進階思辨）</span>
+            <div class="discuss-tools">
+              <span class="timer-display" id="timer-1">05:00</span>
+              <button class="btn" onclick="toggleTimer(1, this)">開始計時</button>
+              <button class="btn btn-jade" onclick="toggleAnswer(this)">點開格西提示</button>
+            </div>
+          </div>
+          <p class="discuss-q">
+            如果「業滅」與「習氣」同體，但一袋麥磨成粉做成一百包麵條分到各家，業滅究竟跟誰同體？既然習氣就能感果，為何還要特別強調「業滅感果」？
+          </p>
+          <div class="discuss-answer">
+            <ul style="margin:0; padding-left:1.2rem;">
+              <li><strong>分流問題</strong>：格西坦承一袋麥變百包麵條究竟跟哪根同體「不知道怎麼講」，重點是<strong>不要因名詞有二，就把業滅與習氣拉成兩條獨立的線</strong>。</li>
+              <li><strong>為何特說「業滅感果」</strong>：只說習氣感果，容易讓人以為有個東西「存著等發作」；強調業滅感果，才會看見果是由「因怎麼滅」一步步帶出來的，並破除把滅當成「無遮常法」的成見。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="discuss-box">
+          <div class="discuss-header">
+            <span class="discuss-tag">💬 41A 討論題 2（最貼近現代直覺 · 推薦必聊）</span>
+            <div class="discuss-tools">
+              <span class="timer-display" id="timer-2">05:00</span>
+              <button class="btn" onclick="toggleTimer(2, this)">開始計時</button>
+              <button class="btn btn-jade" onclick="toggleAnswer(this)">點開格西提示</button>
+            </div>
+          </div>
+          <p class="discuss-q">
+            麥子變麵粉、再變麵條，只是外表形狀改變，其實成分、基因、DNA 都沒變，可以從這裡說前後是同體嗎？
+          </p>
+          <div class="discuss-answer">
+            <ul style="margin:0; padding-left:1.2rem;">
+              <li><strong>關鍵反問</strong>：「因到底有沒有滅？」若外表變、內質完全沒滅，就落入外道常住不變的觀點，根本無法成立「因滅果生」。</li>
+              <li><strong>日常錯覺</strong>：白瓶子前後剎那看起來一樣，只是因為「相似」才以為沒變，事實上每一剎那都在生滅。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="discuss-box">
+          <div class="discuss-header">
+            <span class="discuss-tag">💬 41B 討論題 3（思辨）</span>
+            <div class="discuss-tools">
+              <span class="timer-display" id="timer-3">05:00</span>
+              <button class="btn" onclick="toggleTimer(3, this)">開始計時</button>
+              <button class="btn btn-jade" onclick="toggleAnswer(this)">點開格西提示</button>
+            </div>
+          </div>
+          <p class="discuss-q">
+            外道也一直說「實有我」，同樣一句話，為何佛陀說就「唯生功德，都無過失」，外道說卻有過失？
+          </p>
+          <div class="discuss-answer">
+            <ul style="margin:0; padding-left:1.2rem;">
+              <li><strong>引導方向完全不同</strong>：外道把實我執為究竟真實，要人永遠抓緊；佛陀是「先令依此除外道見，引導令得最大義利；後由善解經典真義，自能棄捨阿賴耶等」。</li>
+              <li><span class="sup">補充</span>就像「過河的船」，方便是為了幫人上岸，不是讓人永遠背著船走。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="discuss-box">
+          <div class="discuss-header">
+            <span class="discuss-tag">💬 41B 討論題 4（生活反思 · 推薦壓軸）</span>
+            <div class="discuss-tools">
+              <span class="timer-display" id="timer-4">05:00</span>
+              <button class="btn" onclick="toggleTimer(4, this)">開始計時</button>
+              <button class="btn btn-jade" onclick="toggleAnswer(this)">點開格西提示</button>
+            </div>
+          </div>
+          <p class="discuss-q">
+            《寶鬘論》說「凡愚聞無我生恐怖」。我們從小聽《心經》《金剛經》講無我、空性好像完全不會怕——我們是真的懂了，還是只是聽習慣了？
+          </p>
+          <div class="discuss-answer">
+            <strong>格西提醒：</strong>我們從小耳濡目染「無我、空」，往往只是習慣了這個名詞，未必真觸及其義；反而是長期把「恆常實我」當生命核心訓練的人，一旦真碰到「沒有那樣的我」，可能當場發抖。體會這個心理落差，才真正懂得佛陀密意教化的悲心。
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Next week -->
+      <section class="card" id="sec-next">
+        <div class="section-header">
+          <h2>四、p.128 末段譯文小彩蛋與下週預告</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:26%;">版本</th><th>句序與解讀</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>課本 p.128（法尊譯）</strong></td>
+                <td>「離六轉識須說異體阿賴耶者，唯對堪說能所取空為真實義之法器，<strong>亦必須破外境</strong>。」（讀起來像附帶條件）</td>
+              </tr>
+              <tr>
+                <td><strong>藏文句序／如性譯</strong></td>
+                <td>「<strong>對於必須宣說離六識之外有異體阿賴耶識的人，就必須要破外境。</strong>」（兩件事直接連在一起：唯識把外境收歸阿賴耶種子變現，本來就是一整套。）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:0.4rem 0 0; font-size:0.9rem; color:var(--ink-muted);">
+          📌 <strong>下週預告（p.128–130）</strong>：進入「酉二、離意識外說不說有異體阿賴耶之理」（彌勒五論為何有的立阿賴耶、有的不立？《釋菩提心論》磁石與木喻），隨後邁入「別破唯識宗」。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== SLIDE / PRESENTATION MODE ==================== -->
+  <div class="slide-deck" id="slideDeck">
+    <div class="slide-stage" id="slideStage"></div>
+    <div class="host-cue" id="hostCueBar">
+      <span class="host-cue-badge" id="cueTime"></span>
+      <span id="cueText"></span>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-dots" id="slideDots"></div>
+      <div class="slide-nav-btns">
+        <button class="btn" onclick="prevSlide()">← 上一頁</button>
+        <span class="slide-counter" id="slideCounter">1 / 11</span>
+        <button class="btn btn-accent" onclick="nextSlide()">下一頁 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========= 1. Inline Glossary Dictionary ========= */
+    const TERMS = {
+      "有為法": {
+        body: "由因緣所生、會隨剎那變化，也能產生結果的法（同義：無常法、有事）。",
+        ex: "例：一杯熱茶會變涼、能解渴，是有為法。"
+      },
+      "常法": {
+        body: "不靠因緣產生、不會隨剎那變化，也不能生果的法。「常」不是指「活很久」。",
+        ex: "例：「桌上沒有杯子」這個單純的「沒有」，不會變也不能生果。"
+      },
+      "無遮": {
+        body: "單純的否定——否定完就結束，背後沒有帶出任何其他內容。",
+        ex: "例：「桌上沒有杯子」（只有沒杯子，一片空白）。"
+      },
+      "非遮": {
+        body: "否定之外，同時引出另一件具體事實或有為法內容。",
+        ex: "例：「杯子摔破了」（除了杯子沒了，還帶出「摔碎」這件事）。"
+      },
+      "所相": {
+        body: "拿出來指認的那個「實體代表」。實事宗認為找不到所相就不是有事；中觀宗認為可依條件假立。",
+        ex: "例：不能單指手臂說「這就是小明的所相」，但仍可依五蘊安立小明。"
+      },
+      "假我": {
+        body: "依著身心五蘊假立的「我（補特伽羅／唯我）」，沒有永遠不變的靈魂實體，但仍能造業、受報。",
+        ex: "例：五歲的我和現在的我全變了，但仍說「我小時候做過這件事」。"
+      },
+      "習氣": {
+        body: "造業或起煩惱之後，留在身心相續上的微細影響、餘味與隨逐力量。",
+        ex: "例：裝過麻油的陶瓶，把油倒光洗淨，湊近聞仍有餘香。"
+      },
+      "隨眠": {
+        body: "還沒徹底斷除、潛伏在相續中的煩惱種子（如修所斷隨眠）。",
+        ex: "例：初地菩薩剛證空性時，仍有還沒修斷的微細煩惱種子，安立在假我上。"
+      },
+      "趣生體": {
+        body: "投生在某一界（如人道、無色界天）的生命身分與果報體。",
+        ex: "例：無色界聖人入無漏定時，天人身分依假我相續安立，不會憑空蒸發。"
+      },
+      "密意教": {
+        body: "佛陀針對特定聽眾的程度，背後另有用意而說的權巧方便，不能只照字面當究竟答案。",
+        ex: "例：對還沒學負數的孩子先說「3 不夠減 5」，先幫他用得上，長大再教負數。"
+      }
+    };
+
+    const popover = document.getElementById("termPopover");
+    function openTerm(el) {
+      const key = el.getAttribute("data-term");
+      const info = TERMS[key];
+      if (!info) return;
+      document.getElementById("tpTitle").textContent = key;
+      document.getElementById("tpBody").textContent = info.body;
+      document.getElementById("tpEx").textContent = info.ex;
+      popover.classList.add("open");
+      const rect = el.getBoundingClientRect();
+      const pw = popover.offsetWidth;
+      const ph = popover.offsetHeight;
+      let left = Math.min(window.innerWidth - pw - 12, Math.max(12, rect.left));
+      let top = rect.bottom + 8;
+      if (top + ph > window.innerHeight - 12) top = Math.max(12, rect.top - ph - 8);
+      popover.style.left = left + "px";
+      popover.style.top = top + "px";
+    }
+    function closePopover() { popover.classList.remove("open"); }
+
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest(".term");
+      if (t) { e.stopPropagation(); openTerm(t); return; }
+      if (!e.target.closest("#termPopover")) closePopover();
+    });
+
+    /* ========= 2. Cup Experiment Widget ========= */
+    function renderCupHTML(mode) {
+      if (mode === "lower") {
+        return `
+          <div class="cup-visual">
+            <div>🪑</div>
+            <small>空白桌面（無遮）</small>
+          </div>
+          <div>
+            <strong>下部（自續以下）：「滅」＝單純沒有（常法）</strong>
+            <p style="margin:0.25rem 0; font-size:0.9rem;">聽到「桌上無杯」，心裡只有一片空白。既然「業滅」跟「桌上無杯」一樣是常法、不能生果，因果中間就斷掉了！</p>
+            <div class="flow">
+              <span>滅＝沒有</span><i>→</i><span>常法不能生果</span><i>→</i><span class="gap">因果接不上！</span><i>→</i><span>另找阿賴耶識當倉庫</span>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="cup-visual" style="background:#e7f3ee;">
+          <div>💥🥛</div>
+          <small>摔破的現場（非遮）</small>
+        </div>
+        <div>
+          <strong>應成自宗：「滅」＝因緣變化的一環（有為法）</strong>
+          <p style="margin:0.25rem 0; font-size:0.9rem;">聽到「杯子摔破了」，心裡不只沒有杯子，還浮現「摔碎、水灑一地」這件發生過的事！滅本身由因緣生，也能帶出後續結果。</p>
+          <div class="flow">
+            <span class="on">滅帶出內容（非遮）</span><i>→</i><span class="on">是有為法</span><i>→</i><span class="on">一剎那推一剎那（像撞球）</span><i>→</i><span class="on">因緣具足感果</span>
+          </div>
+        </div>`;
+    }
+
+    function setCupMode(mode, containerPrefix = "") {
+      const stage = document.getElementById(containerPrefix + "cupStage");
+      const btnA = document.getElementById(containerPrefix + "cupBtnA");
+      const btnB = document.getElementById(containerPrefix + "cupBtnB");
+      if (!stage) return;
+      stage.innerHTML = renderCupHTML(mode);
+      if (btnA && btnB) {
+        btnA.className = "cup-tab" + (mode === "lower" ? " active-lower" : "");
+        btnB.className = "cup-tab" + (mode === "pras" ? " active-pras" : "");
+      }
+    }
+
+    /* ========= 3. Onion Peeler Widget ========= */
+    const ONION_LAYERS = [
+      {
+        badge: "最外層 · 密意施設 ①（還不能放下「我」的人）",
+        title: "說有「實補特伽羅」（挑擔子的人）",
+        quote: "《五蘊重擔經》：「諸苾芻，五蘊即重擔，荷重擔者謂補特伽羅。」",
+        who: "長期受外道「有個獨立靈魂」影響、一聽無我就會害怕的人。",
+        why: "暫時把五蘊（擔子）和我（挑擔的人）分開講，免得嚇跑他；其實「我」只是依五蘊假立的。",
+        core: false
+      },
+      {
+        badge: "第二層 · 密意施設 ②（已破實我，但還執著身心真實）",
+        title: "說「沒有實我，唯有實有諸蘊」",
+        quote: "《心意識薰修經》：「謂心意識，長夜熏修信戒等德，後生天趣。」",
+        who: "可以放下獨立實我，但仍覺得身心五蘊、修善生天是實實在在的人。",
+        why: "先幫他剝掉「我」的執著，暫時保留「五蘊實有」；究竟來看，五蘊也無自性。",
+        core: false
+      },
+      {
+        badge: "第三層 · 密意施設 ③（能破外境，但還不懂無自性業滅）",
+        title: "說有「阿賴耶識」（一切種子識）",
+        quote: "《楞伽經》等：「如海起波浪，作內外一切諸法生起之因。」",
+        who: "能接受「沒有心外實境（能所取空）」，但覺得業力非要有個倉庫存起來才安心的人。",
+        why: "先給一個「倉庫」穩住因果信心；等懂了應成空性，就知道不必另立阿賴耶識。",
+        core: false
+      },
+      {
+        badge: "✨ 剝到核心 · 究竟了義（課本 p.127 密意所依）",
+        title: "「自性空之空性」——隨一切法轉",
+        quote: "課本 p.127：「其密意之所依，當知唯說自性空之空性，名阿賴耶識……由彼空性隨一切法轉故。」",
+        who: "堪受甚深空性、能於無自性中安立因果的利根法器。",
+        why: "正因為一切法本來空性、沒有固定自體，才能像大海起波浪一樣，業滅而果生，緣起無礙！",
+        core: true
+      }
+    ];
+
+    let onionIdx = 0;
+    function updateOnionUI(idx, prefix = "") {
+      const detail = document.getElementById(prefix + "onionDetail");
+      const hint = document.getElementById(prefix + "onionHint");
+      if (!detail) return;
+      const d = ONION_LAYERS[idx];
+      detail.className = "onion-detail" + (d.core ? " core-mode" : "");
+      detail.innerHTML = `
+        <div>
+          <div class="onion-badge">${d.badge}</div>
+          <h5>${d.title}</h5>
+          <p style="font-family:var(--serif); background:var(--surface-soft); padding:0.45rem 0.65rem; border-radius:7px;">${d.quote}</p>
+          <p><strong>對誰說：</strong>${d.who}</p>
+          <p style="margin-bottom:0;"><strong>為何如此說：</strong>${d.why}</p>
+        </div>`;
+      for (let i = 0; i < 4; i++) {
+        const ring = document.getElementById(prefix + "ring-" + i);
+        if (!ring) continue;
+        ring.classList.remove("peeled", "current");
+        if (i < idx) ring.classList.add("peeled");
+        if (i === idx) ring.classList.add("current");
+      }
+      if (hint) {
+        hint.textContent = idx < 3
+          ? `已剝開 ${idx} / 3 層（點「剝開下一層」繼續深入）`
+          : "✨ 已剝到最核心：一切方便最終都指向「空性」！";
+      }
+    }
+    function selectOnion(i, prefix = "") { onionIdx = i; updateOnionUI(i, prefix); }
+    function peelNext(prefix = "") { onionIdx = (onionIdx + 1) % 4; updateOnionUI(onionIdx, prefix); }
+    function resetOnion(prefix = "") { onionIdx = 0; updateOnionUI(0, prefix); }
+
+    /* ========= 4. Discussion Answers & 5-Min Timers ========= */
+    function toggleAnswer(btn) {
+      const ans = btn.closest(".discuss-box").querySelector(".discuss-answer");
+      btn.textContent = ans.classList.toggle("open") ? "收合提示" : "點開格西提示";
+    }
+
+    const timers = {};
+    function toggleTimer(id, btn, prefix = "") {
+      const key = prefix + id;
+      const disp = document.getElementById(prefix + "timer-" + id);
+      if (timers[key] && timers[key].interval) {
+        clearInterval(timers[key].interval);
+        timers[key].interval = null;
+        btn.textContent = "繼續";
+        return;
+      }
+      if (!timers[key] || timers[key].sec <= 0) {
+        timers[key] = { sec: 300, interval: null };
+        disp.classList.remove("done");
+      }
+      btn.textContent = "暫停";
+      timers[key].interval = setInterval(() => {
+        timers[key].sec--;
+        const m = String(Math.floor(timers[key].sec / 60)).padStart(2, "0");
+        const s = String(timers[key].sec % 60).padStart(2, "0");
+        disp.textContent = `${m}:${s}`;
+        if (timers[key].sec <= 0) {
+          clearInterval(timers[key].interval);
+          timers[key].interval = null;
+          disp.classList.add("done");
+          btn.textContent = "重設 5 分";
+        }
+      }, 1000);
+    }
+
+    /* ========= 5. Font Size & Progress Bar ========= */
+    let currentFont = 17;
+    function changeFont(delta) {
+      currentFont = Math.min(24, Math.max(14, currentFont + delta));
+      document.documentElement.style.setProperty("--font-base", currentFont + "px");
+    }
+
+    window.addEventListener("scroll", () => {
+      if (document.body.classList.contains("slide-mode")) return;
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById("progressBar").style.width = pct + "%";
+    });
+
+    /* ========= 6. Presentation / Slide Mode ========= */
+    const SLIDES = [
+      {
+        eyebrow: "2026-12-28 週一讀書會 · 開場破題",
+        title: "業滅感果與佛陀的密意教化（第 41A／41B 講）",
+        time: "建議 5 分鐘",
+        cue: "開場先丟出核心問題，不要急著唸課本。把『一句話串起兩講』讀給大家聽，讓全場知道今天要去哪裡。",
+        html: `
+          <div class="plain" style="font-size:1.08rem;">
+            <strong>今晚要解開的大問題：</strong>
+            <p>善事、壞事做完當下就結束（滅掉）了，果報卻可能隔好幾年、甚至下輩子才來。<strong>中間靠什麼接起來？</strong></p>
+          </div>
+          <div class="two-col" style="margin-top:1rem;">
+            <div class="concept-box" style="border-top:4px solid var(--amber);">
+              <h4 style="color:var(--amber);">上半場 · 41A（課本 p.122–126）</h4>
+              <p style="margin:0;">說明<strong>「不需要倉庫（阿賴耶識），因果也接得起來」</strong>——因為「滅」不是一片空白。</p>
+            </div>
+            <div class="concept-box" style="border-top:4px solid var(--accent);">
+              <h4 style="color:var(--accent);">下半場 · 41B（課本 p.127–128）</h4>
+              <p style="margin:0;">說明<strong>「既然不需要，那佛陀為什麼還說有倉庫、有實我」</strong>——佛陀的慈悲與教學次第。</p>
+            </div>
+          </div>`
+      },
+      {
+        eyebrow: "課前暖身 · 3 個必懂關鍵詞",
+        title: "先懂這 3 組詞，後面就暢通無阻",
+        time: "建議 5 分鐘",
+        cue: "名詞不用背，只用生活例子帶過這三組。提醒大家：『常法』不是活很久，是『不會變也不能生果』。",
+        html: `
+          <div class="table-wrap"><table>
+            <thead><tr><th style="width:24%;">詞彙</th><th>白話意思</th><th style="width:36%;">生活例子</th></tr></thead>
+            <tbody>
+              <tr><td><strong>有為法 vs 常法</strong></td><td>有為法靠因緣生、會變也能生果；常法不會變也不能生果。</td><td>熱茶（有為法）vs「桌上沒茶」（常法）</td></tr>
+              <tr><td><strong>無遮 vs 非遮</strong></td><td>無遮＝單純否定完就結束；非遮＝否定之餘還帶出具體事實。</td><td>「桌上無杯」vs「杯子摔破了」</td></tr>
+              <tr><td><strong>假我（補特伽羅）</strong></td><td>依五蘊假立的我，沒固定靈魂，但能造業受報。</td><td>五歲的我和現在的我全變了，仍說「我小時候做過」</td></tr>
+            </tbody>
+          </table></div>`
+      },
+      {
+        eyebrow: "41A 核心模型 · 互動實驗",
+        title: "分歧從哪開始？下部 vs 應成怎麼看「滅」",
+        time: "建議 10 分鐘",
+        cue: "現場可以順手拿桌上的水杯示範！先點情境 A（下部），再切情境 B（應成），讓大家看下方箭頭流程的差異。",
+        onMount: () => setCupMode("lower", "s_"),
+        html: `
+          <div class="cup-tabs">
+            <button class="cup-tab active-lower" id="s_cupBtnA" onclick="setCupMode('lower','s_')">
+              <strong>情境 A：桌上本來沒杯子（下部）</strong>
+              <span>滅＝單純沒有 → 無遮／常法</span>
+            </button>
+            <button class="cup-tab" id="s_cupBtnB" onclick="setCupMode('pras','s_')">
+              <strong>情境 B：杯子剛才摔破了（應成）</strong>
+              <span>滅＝帶出碎裂事實 → 非遮／有為法</span>
+            </button>
+          </div>
+          <div class="cup-stage" id="s_cupStage"></div>`
+      },
+      {
+        eyebrow: "41A 課本論證 · p.123",
+        title: "指不出「滅」在哪裡，不代表它不能生果",
+        time: "建議 8 分鐘",
+        cue: "用『小明（近密）』與『油盡燈滅』兩組例子把 p.123 講透，不用卡在生澀文字上。",
+        html: `
+          <div class="two-col">
+            <div class="concept-box">
+              <h4>👤 「近密與五蘊」＝小明比喻</h4>
+              <p style="font-size:0.93rem;">你指著頭說「這是小明」嗎？不是；離開身體找個靈魂是小明嗎？也不是。但依著身心，<strong>小明就是活生生能做事的人</strong>。<br /><br />同理，雖指不出哪塊磚瓦叫「滅」，但「滅」依原本所滅的法而生，照樣是能起作用的有為法。</p>
+            </div>
+            <div class="concept-box">
+              <h4>🕯️ 《十地經》與「油盡燈滅」</h4>
+              <p style="font-size:0.93rem;">• <strong>生緣老死</strong>：死（滅）是因為前面有生 → <strong>滅有因</strong>。<br />• <strong>死生無明</strong>：死會破壞現世、引發後世無明 → <strong>滅能生果</strong>。<br />• <strong>油盡燈滅</strong>：油用完（因盡）導致燈熄（果盡）。一輩子生死如此，前後剎那亦然！</p>
+            </div>
+          </div>`
+      },
+      {
+        eyebrow: "41A 習氣與夢喻 · p.124–126",
+        title: "沒有阿賴耶識，習氣放哪裡？前後世怎麼接？",
+        time: "建議 8 分鐘",
+        cue: "p.124 的無色界聖者難題點到為止（記住『安立在假我上』即可），重點放在《轉有經》夢見美女的比喻與『沒有搬家，但業不散失』。",
+        html: `
+          <div class="two-col">
+            <div class="concept-box">
+              <h4>🏺 習氣放哪裡？（p.124）</h4>
+              <ul>
+                <li><strong>比喻</strong>：裝過麻油花香的陶瓶，油倒光了仍有餘香（阿羅漢斷煩惱而不斷習氣）。</li>
+                <li><strong>安立處</strong>：安立在<strong>「假我」</strong>身上——就像小時候做過的事就算忘了，仍是「我」做的，不必另建倉庫。</li>
+              </ul>
+            </div>
+            <div class="concept-box">
+              <h4>🌙 夢見美女喻（p.125–126）</h4>
+              <ul>
+                <li>夢裡美女<strong>本非真實</strong>且<strong>醒來已滅</strong>，卻仍能讓人醒後起貪。</li>
+                <li>同理：沒有實體從這世「搬家」到下世（破實有執），但「<strong>諸業不曾散失</strong>」（破斷滅執）。</li>
+              </ul>
+            </div>
+          </div>`
+      },
+      {
+        eyebrow: "41A 互動討論 · 現場腦力激盪",
+        title: "討論題：成分、DNA 都沒變，不就是同體嗎？",
+        time: "建議 12 分鐘",
+        cue: "先按下『開始計時』讓大家聊 5 分鐘，不要急著點開格西提示！等大家講完再按提示收斂。",
+        html: `
+          <div class="discuss-box">
+            <div class="discuss-header">
+              <span class="discuss-tag">💬 41A 討論題（現代直覺追問）</span>
+              <div class="discuss-tools">
+                <span class="timer-display" id="s_timer-2">05:00</span>
+                <button class="btn" onclick="toggleTimer(2, this, 's_')">開始計時</button>
+                <button class="btn btn-jade" onclick="toggleAnswer(this)">點開格西提示</button>
+              </div>
+            </div>
+            <p class="discuss-q" style="font-size:1.12rem;">麥子磨成麵粉、做成麵條，只是外表形狀改變，其實成分、基因、DNA 都沒變——可以從這裡說前後是同體、沒有滅嗎？</p>
+            <div class="discuss-answer">
+              <ul style="margin:0; padding-left:1.2rem;">
+                <li><strong>格西關鍵反問</strong>：「因到底有沒有滅？」若內質完全沒滅，就落入外道常住不變，根本無法成立「因滅果生」。</li>
+                <li><strong>日常錯覺</strong>：白瓶子前後剎那看起來一樣，只是因為「相似」才以為沒變，其實每一剎那都在生滅。</li>
+              </ul>
+            </div>
+          </div>`
+      },
+      {
+        eyebrow: "下半場 · 41B 破題（課本 p.127）",
+        title: "既然不需要倉庫，佛陀為什麼還說有阿賴耶識？",
+        time: "建議 5 分鐘",
+        cue: "中場轉換節奏！用『還沒學負數的孩子，先說 3 不夠減 5』帶出佛陀的教化增上力：不是不認同，而是對方當下無法想像。",
+        html: `
+          <div class="plain" style="font-size:1.05rem;">
+            <strong>關鍵洞見：不是不認同，而是「無法想像」</strong>
+            <ol>
+              <li>因果最重要，一定要先讓人信得過。</li>
+              <li>究竟道理是「正因為空，因果才成立」；但還沒準備好的人一聽空，反而覺得「那因果也沒了」。</li>
+              <li><strong>比方</strong>：<span class="sup">補充</span>對還沒學過負數的孩子，直接教「3−5=−2」只會讓他覺得算錯了；先說「3 不夠減 5」，不是騙他，而是他現在用得上。</li>
+            </ol>
+          </div>`
+      },
+      {
+        eyebrow: "41B 核心圖解 · 課本 p.127–128（第 43 頌）",
+        title: "佛陀「剝洋蔥」式的三種密意施設",
+        time: "建議 10 分鐘",
+        cue: "邊講邊按『剝開下一層』！一層層從「實我 → 實蘊 → 阿賴耶識」剝到最裡面的「空性」，視覺印象最深。",
+        onMount: () => updateOnionUI(0, "s_"),
+        html: `
+          <div style="display:flex; justify-content:flex-end; gap:0.4rem; margin-bottom:0.65rem;">
+            <button class="btn btn-accent" onclick="peelNext('s_')">剝開下一層 →</button>
+            <button class="btn" onclick="resetOnion('s_')">↺ 復原</button>
+          </div>
+          <div class="onion-wrap">
+            <div class="onion-svg-box">
+              <svg viewBox="0 0 260 260" width="235" height="235">
+                <circle id="s_ring-0" class="onion-ring current" cx="130" cy="130" r="118" fill="#faece8" stroke="#8f3a2b" stroke-width="2" onclick="selectOnion(0,'s_')" />
+                <text x="130" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8f3a2b" style="pointer-events:none;">① 說有「實我」（挑擔人）</text>
+                <circle id="s_ring-1" class="onion-ring" cx="130" cy="130" r="88" fill="#fbf1de" stroke="#966016" stroke-width="2" onclick="selectOnion(1,'s_')" />
+                <text x="130" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#966016" style="pointer-events:none;">② 唯有「實有諸蘊」</text>
+                <circle id="s_ring-2" class="onion-ring" cx="130" cy="130" r="59" fill="#edf1f5" stroke="#475569" stroke-width="2" onclick="selectOnion(2,'s_')" />
+                <text x="130" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" style="pointer-events:none;">③ 阿賴耶識</text>
+                <circle id="s_ring-3" class="onion-ring" cx="130" cy="130" r="32" fill="#245749" stroke="#1b4338" stroke-width="2" onclick="selectOnion(3,'s_')" />
+                <text x="130" y="135" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff" style="pointer-events:none;">空性</text>
+              </svg>
+              <span style="font-size:0.78rem; color:var(--ink-muted);" id="s_onionHint"></span>
+            </div>
+            <div class="onion-detail" id="s_onionDetail"></div>
+          </div>`
+      },
+      {
+        eyebrow: "41B 思辨討論 · 課本 p.128",
+        title: "外道也說「實有我」，為何佛陀說就唯生功德？",
+        time: "建議 8 分鐘",
+        cue: "快速請 2 位夥伴說說看法，再點開提示帶出『引導方向不同』與『過河的船』。",
+        html: `
+          <div class="discuss-box">
+            <div class="discuss-header">
+              <span class="discuss-tag">💬 41B 討論題 3</span>
+              <div class="discuss-tools">
+                <span class="timer-display" id="s_timer-3">05:00</span>
+                <button class="btn" onclick="toggleTimer(3, this, 's_')">開始計時</button>
+                <button class="btn btn-jade" onclick="toggleAnswer(this)">點開格西提示</button>
+              </div>
+            </div>
+            <p class="discuss-q" style="font-size:1.12rem;">課本說佛宣說阿賴耶識與實我「唯生功德，都無過失」。但外道也一直說實有我，同樣一句話，差在哪裡？</p>
+            <div class="discuss-answer">
+              <ul style="margin:0; padding-left:1.2rem;">
+                <li><strong>目的與引導方向不同</strong>：外道執為究竟真實；佛陀先幫人離開外道邪見、穩住因果，待日後善解經典真義，自然會棄捨阿賴耶等。</li>
+                <li><span class="sup">補充</span>方便是「過河的船」，上了岸自然放下，不是永遠留在船上。</li>
+              </ul>
+            </div>
+          </div>`
+      },
+      {
+        eyebrow: "41B 壓軸反思 · 《寶鬘論》",
+        title: "我們聽《心經》講空不會怕，是真的懂了嗎？",
+        time: "建議 12 分鐘",
+        cue: "主持人可以先自嘲暖場（例如『我從小唸五蘊皆空從來沒怕過，但其實可能根本沒當真』），鼓勵大家真誠分享！",
+        html: `
+          <div class="quote-card" style="margin-top:0;">
+            <div class="quote-source">《寶鬘論》</div>
+            <p class="quote-original" style="margin-bottom:0;">「謂我無當無，我所無當無，凡愚如是怖。」</p>
+          </div>
+          <div class="discuss-box">
+            <div class="discuss-header">
+              <span class="discuss-tag">💬 41B 討論題 4（生活反思）</span>
+              <div class="discuss-tools">
+                <span class="timer-display" id="s_timer-4">05:00</span>
+                <button class="btn" onclick="toggleTimer(4, this, 's_')">開始計時</button>
+                <button class="btn btn-jade" onclick="toggleAnswer(this)">點開格西提示</button>
+              </div>
+            </div>
+            <p class="discuss-q" style="font-size:1.12rem;">我們從小聽《心經》《金剛經》講無我、空性好像完全不會怕——我們是真的懂了，還是只是聽習慣了？</p>
+            <div class="discuss-answer">
+              我們往往只是習慣了「空、無我」這個名詞；反而是長期把「恆常實我」當生命核心的人，一旦真觸及「沒有那樣的我」，可能當場發抖。體會這個落差，才真懂佛陀密意教化的悲心。
+            </div>
+          </div>`
+      },
+      {
+        eyebrow: "收尾與預告 · 課本 p.128 末段",
+        title: "一句話帶走今天＋下週小彩蛋",
+        time: "建議 5 分鐘",
+        cue: "請 1–2 位夥伴用一句話分享今天最有收穫的點，最後用 p.128 末句的藏文句序作下週預告。",
+        html: `
+          <div class="plain">
+            <strong>今晚帶走這兩句：</strong>
+            <ol>
+              <li><strong>41A</strong>：滅不是一片空白，它是有為法（非遮）；業滅安立在「假我」上，不必倉庫也能因果不爽。</li>
+              <li><strong>41B</strong>：佛說阿賴耶識、實我、實蘊，全是順應根機的「過河之船」，背後指向的是隨一切法轉的「空性」。</li>
+            </ol>
+          </div>
+          <div class="concept-box" style="margin-top:0.85rem;">
+            <h4>📌 下週預告（p.128–130）</h4>
+            <p style="margin:0; font-size:0.93rem;">藏文句序：「<strong>對於必須宣說離六識外有異體阿賴耶識的人，就必須要破外境。</strong>」下週將看彌勒五論為何有的立阿賴耶、有的不立，並正式邁入「別破唯識宗」！</p>
+          </div>`
+      }
+    ];
+
+    let curSlide = 0;
+    let hostCueOn = false;
+
+    function renderSlide() {
+      const s = SLIDES[curSlide];
+      const stage = document.getElementById("slideStage");
+      stage.innerHTML = `
+        <div class="slide-eyebrow">${s.eyebrow}</div>
+        <h2 class="slide-title">${s.title}</h2>
+        <div class="slide-body">${s.html}</div>`;
+      if (s.onMount) s.onMount();
+
+      document.getElementById("cueTime").textContent = s.time;
+      document.getElementById("cueText").textContent = s.cue;
+      document.getElementById("slideCounter").textContent = `${curSlide + 1} / ${SLIDES.length}`;
+
+      const dots = document.getElementById("slideDots");
+      dots.innerHTML = SLIDES.map((_, i) =>
+        `<button class="slide-dot ${i === curSlide ? "active" : ""}" onclick="goSlide(${i})" title="第 ${i + 1} 頁"></button>`
+      ).join("");
+    }
+
+    function goSlide(i) { curSlide = Math.max(0, Math.min(SLIDES.length - 1, i)); renderSlide(); }
+    function nextSlide() { if (curSlide < SLIDES.length - 1) { curSlide++; renderSlide(); } }
+    function prevSlide() { if (curSlide > 0) { curSlide--; renderSlide(); } }
+
+    function setMode(mode) {
+      const isSlide = mode === "slide";
+      document.body.classList.toggle("slide-mode", isSlide);
+      document.getElementById("btnReading").classList.toggle("active", !isSlide);
+      document.getElementById("btnSlide").classList.toggle("active", isSlide);
+      document.getElementById("btnHostCue").style.display = isSlide ? "inline-block" : "none";
+      closePopover();
+      if (isSlide) renderSlide();
+    }
+
+    function toggleHostCue() {
+      hostCueOn = !hostCueOn;
+      document.getElementById("hostCueBar").classList.toggle("visible", hostCueOn);
+      document.getElementById("btnHostCue").classList.toggle("active", hostCueOn);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "p" || e.key === "P") {
+        setMode(document.body.classList.contains("slide-mode") ? "reading" : "slide");
+      } else if (document.body.classList.contains("slide-mode")) {
+        if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); nextSlide(); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
+        else if (e.key === "n" || e.key === "N") { toggleHostCue(); }
+      }
+    });
+
+    // Initialize reading-mode interactive widgets
+    setCupMode("lower");
+    updateOnionUI(0);
+  </script>
+</body>
+</html>
