@@ -477,8 +477,8 @@
 
     .cup-stage {
       display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 1rem;
+      grid-template-columns: 195px 1fr;
+      gap: 1.1rem;
       align-items: center;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -491,14 +491,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 98px;
-      border-radius: 8px;
+      min-height: 132px;
+      border-radius: 10px;
       background: var(--surface-soft);
-      font-size: 2.3rem;
-      padding: 0.5rem;
+      padding: 0.45rem 0.5rem 0.55rem;
       text-align: center;
     }
-    .cup-visual small { font-size: 0.72rem; color: var(--ink-muted); margin-top: 0.25rem; font-weight: 700; }
+    .cup-visual svg { display: block; width: 175px; height: 112px; }
+    .cup-visual small { font-size: 0.74rem; color: var(--ink-muted); margin-top: 0.2rem; font-weight: 700; }
+
+    @keyframes puddleSpread {
+      from { transform: scaleX(0.35); opacity: 0.2; }
+      to   { transform: scaleX(1); opacity: 0.85; }
+    }
+    @keyframes shardDrop {
+      from { transform: translateY(-10px) scale(0.92); opacity: 0; }
+      to   { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .svg-puddle { transform-origin: 90px 84px; animation: puddleSpread 0.5s ease-out forwards; }
+    .svg-shards { animation: shardDrop 0.42s ease-out forwards; }
 
     .flow {
       display: flex;
@@ -1165,12 +1176,21 @@
       if (mode === "lower") {
         return `
           <div class="cup-visual">
-            <div>🪑</div>
-            <small>空白桌面（無遮）</small>
+            <svg viewBox="0 0 180 116" aria-label="空白桌面示意圖">
+              <!-- 虛線空位：本來就沒杯子 -->
+              <rect x="69" y="28" width="42" height="48" rx="5" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.7" />
+              <path d="M111 38 C121 38 121 58 111 58" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.7" />
+              <text x="90" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">無杯</text>
+              <!-- 木桌 -->
+              <rect x="16" y="78" width="148" height="10" rx="3" fill="#c7a982" stroke="#8c6d46" stroke-width="1.4" />
+              <rect x="28" y="88" width="8" height="24" rx="2" fill="#a88860" />
+              <rect x="144" y="88" width="8" height="24" rx="2" fill="#a88860" />
+            </svg>
+            <small>空白桌面（單純沒有 · 無遮）</small>
           </div>
           <div>
             <strong>下部（自續以下）：「滅」＝單純沒有（常法）</strong>
-            <p style="margin:0.25rem 0; font-size:0.9rem;">聽到「桌上無杯」，心裡只有一片空白。既然「業滅」跟「桌上無杯」一樣是常法、不能生果，因果中間就斷掉了！</p>
+            <p style="margin:0.25rem 0; font-size:0.9rem;">聽到「桌上無杯」，心裡只有一片空白、靜止不動。既然「業滅」跟「桌上無杯」一樣是常法、不能生果，因果中間就斷掉了！</p>
             <div class="flow">
               <span>滅＝沒有</span><i>→</i><span>常法不能生果</span><i>→</i><span class="gap">因果接不上！</span><i>→</i><span>另找阿賴耶識當倉庫</span>
             </div>
@@ -1178,8 +1198,31 @@
       }
       return `
         <div class="cup-visual" style="background:#e7f3ee;">
-          <div>💥🥛</div>
-          <small>摔破的現場（非遮）</small>
+          <svg viewBox="0 0 180 116" aria-label="杯子摔破在桌上的示意圖">
+            <!-- 原本杯子的淡影（遮：杯子沒了） -->
+            <rect x="69" y="22" width="42" height="48" rx="5" fill="none" stroke="#8f3a2b" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.45" />
+            <text x="90" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#8f3a2b" opacity="0.85">原杯已滅</text>
+            <!-- 木桌 -->
+            <rect x="16" y="78" width="148" height="10" rx="3" fill="#c7a982" stroke="#8c6d46" stroke-width="1.4" />
+            <rect x="28" y="88" width="8" height="24" rx="2" fill="#a88860" />
+            <rect x="144" y="88" width="8" height="24" rx="2" fill="#a88860" />
+            <!-- 灑出的水漬（非遮：帶出具體變化） -->
+            <ellipse class="svg-puddle" cx="92" cy="80" rx="46" ry="5.5" fill="#67b7c7" opacity="0.75" />
+            <!-- 碎裂的陶瓷杯片與水花 -->
+            <g class="svg-shards">
+              <polygon points="56,77 73,63 79,77" fill="#fffdf9" stroke="#245749" stroke-width="1.5" />
+              <polygon points="82,78 96,60 111,70 105,78" fill="#fffdf9" stroke="#245749" stroke-width="1.5" />
+              <polyline points="93,65 97,71 94,76" fill="none" stroke="#8f3a2b" stroke-width="1.2" />
+              <polygon points="113,77 124,67 132,77" fill="#fffdf9" stroke="#245749" stroke-width="1.5" />
+              <!-- 斷掉的杯耳 -->
+              <path d="M126 68 C135 66 136 74 129 76" fill="none" stroke="#245749" stroke-width="2" stroke-linecap="round" />
+              <!-- 飛濺水滴 -->
+              <circle cx="50" cy="63" r="2.2" fill="#4da6b8" />
+              <circle cx="136" cy="59" r="2.5" fill="#4da6b8" />
+              <circle cx="84" cy="53" r="1.8" fill="#4da6b8" />
+            </g>
+          </svg>
+          <small style="color:var(--jade);">碎片與水漬（滅而帶出變化 · 非遮）</small>
         </div>
         <div>
           <strong>應成自宗：「滅」＝因緣變化的一環（有為法）</strong>
