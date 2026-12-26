@@ -1612,8 +1612,11 @@
       }
     ];
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const isHostMode = urlParams.has("host") && urlParams.get("host") !== "0" && urlParams.get("host") !== "false";
+
     let curSlide = 0;
-    let hostCueOn = false;
+    let hostCueOn = isHostMode;
 
     function renderSlide() {
       const s = SLIDES[curSlide];
@@ -1643,12 +1646,15 @@
       document.body.classList.toggle("slide-mode", isSlide);
       document.getElementById("btnReading").classList.toggle("active", !isSlide);
       document.getElementById("btnSlide").classList.toggle("active", isSlide);
-      document.getElementById("btnHostCue").style.display = isSlide ? "inline-block" : "none";
+      document.getElementById("btnHostCue").style.display = (isSlide && isHostMode) ? "inline-block" : "none";
+      document.getElementById("hostCueBar").classList.toggle("visible", isSlide && isHostMode && hostCueOn);
+      document.getElementById("btnHostCue").classList.toggle("active", isHostMode && hostCueOn);
       closePopover();
       if (isSlide) renderSlide();
     }
 
     function toggleHostCue() {
+      if (!isHostMode) return;
       hostCueOn = !hostCueOn;
       document.getElementById("hostCueBar").classList.toggle("visible", hostCueOn);
       document.getElementById("btnHostCue").classList.toggle("active", hostCueOn);
@@ -1661,7 +1667,7 @@
       } else if (document.body.classList.contains("slide-mode")) {
         if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); nextSlide(); }
         else if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
-        else if (e.key === "n" || e.key === "N") { toggleHostCue(); }
+        else if ((e.key === "n" || e.key === "N") && isHostMode) { toggleHostCue(); }
       }
     });
 
