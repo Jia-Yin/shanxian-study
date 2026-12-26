@@ -634,7 +634,16 @@
 
     /* ================= SLIDE / PRESENTATION MODE ================= */
     body.slide-mode {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
+    }
+
+    body.slide-mode .topbar {
+      flex-shrink: 0;
+      position: relative;
     }
 
     body.slide-mode .reading-layout {
@@ -643,10 +652,12 @@
 
     .slide-deck {
       display: none;
-      height: calc(100vh - 58px);
+      flex: 1;
+      min-height: 0;
+      width: 100%;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.1rem 1.5rem 0.9rem;
+      padding: 0.85rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
       max-width: 1120px;
       margin: 0 auto;
     }
@@ -663,11 +674,12 @@
       border-top: 5px solid var(--accent);
       border-radius: 16px;
       box-shadow: var(--shadow-lg);
-      padding: 1.65rem 2.1rem;
+      padding: 1.5rem 2rem;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: safe center;
       animation: fadeSlide 0.22s ease;
     }
 
@@ -698,13 +710,16 @@
     /* Host Cue Bar (only visible when toggled) */
     .host-cue {
       display: none;
-      margin-top: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 0.65rem;
       background: #2b241f;
       color: #f6efe4;
       border-radius: 10px;
-      padding: 0.65rem 1rem;
+      padding: 0.6rem 0.95rem;
       font-size: 0.84rem;
       line-height: 1.5;
+      max-height: 22vh;
+      overflow-y: auto;
     }
     .host-cue.visible { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; }
     .host-cue-badge {
@@ -719,13 +734,15 @@
 
     /* Slide Controls Footer */
     .slide-footer {
+      flex-shrink: 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.6rem;
-      padding-top: 0.75rem;
+      padding-top: 0.7rem;
     }
+    .slide-footer .btn { padding: 0.48rem 0.9rem; font-size: 0.88rem; }
 
     .slide-dots {
       display: flex;
@@ -1647,6 +1664,23 @@
         else if (e.key === "n" || e.key === "N") { toggleHostCue(); }
       }
     });
+
+    // Touch swipe support for tablets/phones in Slide Mode
+    let touchStartX = 0, touchStartY = 0;
+    const stageEl = document.getElementById("slideStage");
+    stageEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    stageEl.addEventListener("touchend", (e) => {
+      if (!document.body.classList.contains("slide-mode")) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
 
     // Initialize reading-mode interactive widgets
     setCupMode("lower");
